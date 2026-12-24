@@ -40,11 +40,11 @@
            placeholder="Enter your password"
            required>
 
-    <span id="togglePassword" onclick="togglePassword()">👁️</span>
+    <button type="button" class="toggle-password" data-for="loginPassword" aria-label="Show password">👁️</button>
 </div>
 
 <div class="forgot-password">
-    <a href="#" onclick="forgotPassword()">Forgot Password?</a>
+    <a href="#" id="forgotPassword">Forgot Password?</a>
 </div>
                    
             <button type="submit">Login</button>
@@ -70,24 +70,31 @@
             <h2>JANAKINFRA</h2>
             <p>COMPANY LEAVE PORTAL</p>
         </div>
-        <h2>Employee Registration</h2>
+        <h2 id="registerTitle">Registration</h2>
 
         <form id="registerForm">
+            <label for="regRole">I am registering as</label>
+            <select id="regRole" required>
+                <option value="">Select Employee or Manager</option>
+                <option value="employee">Employee</option>
+                <option value="manager">Manager</option>
+            </select>
+
             <label>Full Name</label>
             <input type="text" id="regName"
                    placeholder="Enter full name" required>
 
-            <label>Employee ID</label>
+            <label for="regId">ID</label>
             <input type="text" id="regId"
-                   placeholder="Enter employee ID" required>
-            <label>Employee Post</label>
+                   placeholder="Enter ID" required>
+            <label for="regPost">Post</label>
             <input type="text" id="regPost"
-                   placeholder="Enter employee post" required>
+                   placeholder="Enter post" required>
 
-            <label>Employee Site Location</label>
+            <label for="regSite">Site Location</label>
             <input type="text" id="regSite"
                    placeholder="Enter site location" required>
-            <label>Employee Contact Number</label>
+            <label for="regContact">Contact Number</label>
             <input type="text" id="regContact"
                    placeholder="Enter contact number" required>
 
@@ -103,9 +110,7 @@
            minlength="6"
            required>
 
-    <span onclick="togglePassword('regPassword', this)">
-        👁️
-    </span>
+    <button type="button" class="toggle-password" data-for="regPassword" aria-label="Show password">👁️</button>
 </div>
 
 <button type="button" id="clearFormBtn">
@@ -123,11 +128,29 @@
 </div>
 
 
+<!-- NEW PASSWORD PAGE (opened from the reset email) -->
+<div id="newPasswordPage" class="login-container hidden">
+    <div class="login-card">
+        <h2>Choose a New Password</h2>
+        <form id="newPasswordForm">
+            <label>New Password</label>
+            <div class="password-container">
+                <input type="password" id="newPassword" minlength="6" required>
+                <button type="button" class="toggle-password" data-for="newPassword" aria-label="Show password">👁️</button>
+            </div>
+            <button type="submit">Save Password</button>
+        </form>
+    </div>
+</div>
+
+
 <!-- MAIN APPLICATION -->
 <div id="app" class="app hidden">
 
     <!-- SIDEBAR -->
-    <aside class="sidebar">
+    <aside id="sidebar" class="sidebar" aria-label="Menu">
+
+        <button type="button" id="closeMenuBtn" class="menu-btn" aria-label="Close menu">✕</button>
 
         <div class="company-brand">
             <img
@@ -149,13 +172,19 @@
 
     </aside>
 
+    <!-- Dims the page behind the phone menu -->
+    <div id="menuShade"></div>
+
 
     <!-- MAIN CONTENT -->
-    <main class="main-content">
+    <main id="mainContent" class="main-content">
 
         <header class="topbar">
+            <button type="button" id="openMenuBtn" class="menu-btn" aria-label="Open menu"
+                    aria-controls="sidebar" aria-expanded="false">☰</button>
             <h2 id="pageTitle">Dashboard</h2>
             <span id="topUser"></span>
+            <button type="button" id="profileBtn" data-page="profile" aria-label="My Profile" title="My Profile"></button>
         </header>
 
 
@@ -210,20 +239,20 @@
 
                 <form id="leaveForm">
                     <label>Employee Name *</label>
-                    <input type="text" id="employeeName" required>
+                    <input type="text" id="employeeName" readonly>
 
                     <label>Employee ID *</label>
-                    <input type="text" id="employeeId" required>
+                    <input type="text" id="employeeId" readonly>
 
                     <label>Employee Email *</label>
-                    <input type="email" id="employeeEmail" required>
+                    <input type="email" id="employeeEmail" readonly>
 
 
                     <label>Employee Post *</label>
-                    <input type="text" id="employeePost" required>
+                    <input type="text" id="employeePost" readonly>
 
                     <label>Employee Site Location *</label>
-                    <input type="text" id="employeeSite" required>
+                    <input type="text" id="employeeSite" readonly>
 
 
                     <label>Leave Type *</label>
@@ -280,6 +309,7 @@
                                 <th>Days</th>
                                 <th>Reason</th>
                                 <th>Status</th>
+                                <th>Reply</th>
                             </tr>
                         </thead>
 
@@ -295,7 +325,8 @@
         <section id="team" class="page hidden">
 
             <div class="panel">
-                <h2>Company Leave Requests</h2>
+                <h2 id="requestsHeading">Company Leave Requests</h2>
+                <button type="button" id="showAllRequests" class="small-btn hidden">Show everyone</button>
 
                 <div class="table-container">
                     <table>
@@ -304,6 +335,7 @@
                                 <th>Employee Name</th>
                                 <th>Employee ID</th>
                                 <th>Employee Email</th>
+                                <th>Employee Post</th>
                                 <th>Employee Site</th>
                                 <th>Leave Type</th>
                                 <th>Dates</th>
@@ -336,8 +368,15 @@
                                 <th>Name</th>
                                 <th>Email</th>
                                 <th>Post</th>
-                                <th>Site Location</th> 
+                                <th>Site Location</th>
                                 <th>Contact</th>
+                                <th>Requested</th>
+                                <th>Granted</th>
+                                <th>Rejected</th>
+                                <th>Waiting</th>
+                                <th>Days This Year</th>
+                                <th>Total Days</th>
+                                <th>Action</th>
                             </tr>
                         </thead>
 
@@ -362,12 +401,48 @@
                                 <th>Manager ID</th>
                                 <th>Name</th>
                                 <th>Email</th>
+                                <th>Post</th>
                                 <th>Site Location</th>
                                 <th>Contact</th>
+                                <th>Requested</th>
+                                <th>Granted</th>
+                                <th>Rejected</th>
+                                <th>Waiting</th>
+                                <th>Days This Year</th>
+                                <th>Total Days</th>
+                                <th>Action</th>
                             </tr>
                         </thead>
 
                         <tbody id="managersTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- MANAGER REQUESTS -->
+        <section id="managerRequests" class="page hidden">
+
+            <div class="panel">
+                <h2>Manager Requests</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>ID</th>
+                                <th>Post</th>
+                                <th>Site Location</th>
+                                <th>Contact</th>
+                                <th>Email</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="managerRequestsTable"></tbody>
                     </table>
                 </div>
             </div>
@@ -399,10 +474,13 @@
                     <input type="email" id="managerEmail" required>
 
                     <label>Password</label>
-                    <input type="password"
-                           id="managerPassword"
-                           minlength="6"
-                           required>
+                    <div class="password-container">
+                        <input type="password"
+                               id="managerPassword"
+                               minlength="6"
+                               required>
+                        <button type="button" class="toggle-password" data-for="managerPassword" aria-label="Show password">👁️</button>
+                    </div>
 
                     <button type="submit">
                         Create Manager
@@ -446,6 +524,9 @@
 </div>
 
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"
+        integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="config.js"></script>
 <script src="script.js"></script>
 
 </body>

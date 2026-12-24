@@ -154,6 +154,7 @@ button {
 }
 
 .login-card input,
+.login-card select,
 .panel input,
 .panel select,
 .panel textarea {
@@ -168,6 +169,7 @@ button {
 }
 
 .login-card input:focus,
+.login-card select:focus,
 .panel input:focus,
 .panel select:focus,
 .panel textarea:focus {
@@ -516,53 +518,8 @@ tbody tr:hover {
     }
 }
 
-@media (max-width: 700px) {
-    .app {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-        padding: 15px;
-    }
-
-    .company-brand {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        padding-bottom: 12px;
-    }
-
-    .company-brand .company-logo {
-        width: 48px;
-        height: 48px;
-        margin: 0;
-    }
-
-    .company-brand p {
-        display: none;
-    }
-
-    #userInfo {
-        padding: 10px;
-    }
-
-    #navigation {
-        flex-direction: row;
-        flex-wrap: wrap;
-    }
-
-    #navigation button {
-        flex: 1 1 130px;
-        text-align: center;
-        background: rgba(255,255,255,.08);
-    }
-
-    .logout-btn {
-        margin-top: 12px;
-    }
-
+/* Phones, also when turned sideways. script.js uses the same size. */
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
     .main-content {
         padding: 13px;
     }
@@ -608,4 +565,235 @@ tbody tr:hover {
     .stats-grid {
         grid-template-columns: 1fr;
     }
+}
+
+
+/* =====================================
+   ADDED WITH THE BACKEND
+===================================== */
+.password-container .toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    width: auto;
+    margin: 0;
+    padding: 4px 6px;
+    background: none;
+    border: none;
+    box-shadow: none;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.small-btn {
+    width: auto;
+    margin: 2px 0;
+    padding: 7px 11px;
+    font-size: 13px;
+    white-space: nowrap;
+    border: none;
+    border-radius: 6px;
+    background: #1d4ed8;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.small-btn.approve { background: #15803d; }
+.small-btn.reject { background: #b91c1c; }
+
+.dates { white-space: nowrap; }
+
+#recentTable [data-leave] { cursor: pointer; }
+tbody tr.opened { background: #dbeafe; }
+
+input[readonly] {
+    background: #eef2f7;
+    color: #475467;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Keep the Action buttons visible while wide tables scroll sideways */
+table:has(#requestsTable) tr > :last-child:not(:first-child),
+table:has(#employeesTable) tr > :last-child:not(:first-child),
+table:has(#managersTable) tr > :last-child:not(:first-child),
+table:has(#managerRequestsTable) tr > :last-child:not(:first-child) {
+    position: sticky;
+    right: 0;
+    background: #ffffff;
+    box-shadow: -6px 0 8px -6px rgba(15, 23, 42, 0.25);
+}
+
+table:has(#requestsTable) th:last-child,
+table:has(#employeesTable) th:last-child,
+table:has(#managersTable) th:last-child,
+table:has(#managerRequestsTable) th:last-child {
+    background: #eef3fd;
+}
+
+/* Round button that opens My Profile */
+.topbar h2 { margin-right: auto; }
+#topUser { overflow-wrap: anywhere; }
+
+#profileBtn {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    margin: -10px 0;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-weight: bold;
+}
+
+.panel form .toggle-password:hover { background: none; }
+
+/* The phone menu buttons and the dimmed area do not exist on computers */
+.menu-btn, #menuShade { display: none; }
+
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
+    /* Menu that slides in from the left */
+    .menu-btn {
+        display: block;
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border-radius: 7px;
+        background: transparent;
+        color: inherit;
+        font-size: 22px;
+        line-height: 1;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 20;
+        width: min(280px, 85vw);
+        padding-top: 8px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        visibility: hidden;
+        transform: translateX(-100%);
+        transition: transform .2s ease, visibility .2s;
+    }
+
+    /* Nothing inside may shrink: a tall menu scrolls instead */
+    .sidebar > * { flex-shrink: 0; }
+
+    #closeMenuBtn { margin-left: -8px; }
+
+    #userInfo, .welcome-box h1 { overflow-wrap: anywhere; }
+
+    #navigation { margin-bottom: 20px; }
+
+    #navigation button, .logout-btn { min-height: 44px; }
+
+    #menuShade {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        background: rgba(15, 23, 42, .5);
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity .2s ease, visibility .2s;
+    }
+
+    .menu-open { overflow: hidden; }
+
+    /* Visible at once, so the ✕ button can take the focus */
+    .menu-open .sidebar {
+        visibility: visible;
+        transform: none;
+        transition: transform .2s ease;
+    }
+
+    .menu-open #menuShade {
+        visibility: visible;
+        opacity: 1;
+        transition: opacity .2s ease;
+    }
+
+    .topbar {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    #topUser { font-size: 12px; text-align: right; }
+
+    #profileBtn { margin: 0; }
+
+    /* Every table row is a card */
+    .table-container { overflow: visible; }
+    table { min-width: 0; }
+    table, tbody, tr { display: block; }
+    thead { display: none; }
+
+    tbody tr {
+        margin-bottom: 14px;
+        padding: 6px 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+    }
+
+    /* The label is one table cell. The browser puts the whole value in a second one. */
+    td {
+        display: table;
+        table-layout: fixed;
+        border-collapse: separate; /* or the padding is ignored */
+        border-spacing: 0;
+        width: 100%;
+        padding: 9px 0;
+        overflow-wrap: anywhere;
+    }
+
+    td::before {
+        content: attr(data-label);
+        display: table-cell;
+        width: 42%;
+        padding-right: 12px;
+        color: var(--muted);
+        font-weight: 600;
+        overflow-wrap: normal;
+    }
+
+    td:empty::after { content: "-"; }
+
+    /* "No Leave Requests Found." has no label */
+    td:not([data-label]) { display: block; }
+    td:not([data-label])::before { display: none; }
+
+    tbody tr > td:last-child {
+        position: static !important;
+        background: none !important;
+        box-shadow: none !important;
+        border-bottom: none;
+    }
+
+    td:has(.small-btn) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    td:has(.small-btn)::before { display: none; }
+
+    .small-btn {
+        flex: 1 1 auto;
+        min-height: 44px;
+        margin: 0;
+    }
+
+    #showAllRequests { margin-bottom: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar, .menu-open .sidebar, #menuShade, .menu-open #menuShade { transition: none; }
 }
