@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Janakinfra Company Leave Portal</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+ 
+<div id="loginPage" class="login-container">
+    <div class="login-card">
+        <div class="login-brand">
+            <img
+                src="https://media.licdn.com/dms/image/v2/D4D0BAQHXYfxFbwY6XA/company-logo_200_200/B4DZz069ImGsAI-/0/1773635621838?e=2147483647&v=beta&t=RfYyYuIk9hHrUrSKNJxH_zuG6sd6KB0SAvYrD6xQyTQ"
+                alt="Janak Infra Logo"
+                class="company-logo"
+            >
+            <h2>JANAKINFRA</h2>
+            <p>COMPANY LEAVE PORTAL</p>
+        </div>
+        
+        <p>Employee Leave Management System</p>
+
+        <form id="loginForm">
+            <label>Email</label>
+            <input type="email" id="loginEmail"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+
+<div class="password-container">
+    <input type="password"
+           id="loginPassword"
+           placeholder="Enter your password"
+           required>
+
+    <span id="togglePassword" onclick="togglePassword()">👁️</span>
+</div>
+
+<div class="forgot-password">
+    <a href="#" onclick="forgotPassword()">Forgot Password?</a>
+</div>
+                   
+            <button type="submit">Login</button>
+        </form>
+
+        <p>New employee?
+            <a href="#" id="showRegister">Register here</a>
+        </p>
+
+    </div>
+</div>
+
+
+<!-- EMPLOYEE REGISTRATION PAGE -->
+<div id="registerPage" class="login-container hidden">
+    <div class="login-card">
+        <div class="login-brand">
+            <img
+                src="https://media.licdn.com/dms/image/v2/D4D0BAQHXYfxFbwY6XA/company-logo_200_200/B4DZz069ImGsAI-/0/1773635621838?e=2147483647&v=beta&t=RfYyYuIk9hHrUrSKNJxH_zuG6sd6KB0SAvYrD6xQyTQ"
+                alt="Janak Infra Logo"
+                class="company-logo"
+            >
+            <h2>JANAKINFRA</h2>
+            <p>COMPANY LEAVE PORTAL</p>
+        </div>
+        <h2>Employee Registration</h2>
+
+        <form id="registerForm">
+            <label>Full Name</label>
+            <input type="text" id="regName"
+                   placeholder="Enter full name" required>
+
+            <label>Employee ID</label>
+            <input type="text" id="regId"
+                   placeholder="Enter employee ID" required>
+            <label>Employee Post</label>
+            <input type="text" id="regPost"
+                   placeholder="Enter employee post" required>
+
+            <label>Employee Site Location</label>
+            <input type="text" id="regSite"
+                   placeholder="Enter site location" required>
+            <label>Employee Contact Number</label>
+            <input type="text" id="regContact"
+                   placeholder="Enter contact number" required>
+
+            <label>Email</label>
+            <input type="email" id="regEmail"
+                   placeholder="Enter email address" required>
+<label>Password</label>
+
+<div class="password-container">
+    <input type="password"
+           id="regPassword"
+           placeholder="Create password"
+           minlength="6"
+           required>
+
+    <span onclick="togglePassword('regPassword', this)">
+        👁️
+    </span>
+</div>
+
+<button type="button" id="clearFormBtn">
+    Clear Form
+</button>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p>
+            Already registered?
+            <a href="#" id="showLogin">Back to Login</a>
+        </p>
+    </div>
+</div>
+
+
+<!-- MAIN APPLICATION -->
+<div id="app" class="app hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="company-brand">
+            <img
+        src="https://media.licdn.com/dms/image/v2/D4D0BAQHXYfxFbwY6XA/company-logo_200_200/B4DZz069ImGsAI-/0/1773635621838?e=2147483647&v=beta&t=RfYyYuIk9hHrUrSKNJxH_zuG6sd6KB0SAvYrD6xQyTQ"
+        alt="Janak Infra Logo"
+        class="company-logo"
+    >
+            <h2>JANAKINFRA</h2>
+            <p>COMPANY LEAVE PORTAL</p>
+        </div>
+
+        <div id="userInfo"></div>
+
+        <nav id="navigation"></nav>
+
+        <button id="logoutBtn" class="logout-btn">
+            Logout
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2 id="pageTitle">Dashboard</h2>
+            <span id="topUser"></span>
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page">
+
+            <div class="welcome-box">
+                <h1>
+                    Welcome to Janakinfra,
+                    <span id="welcomeName"></span>
+                </h1>
+
+                <p>
+                    Manage your company leave activities from one place.
+                </p>
+            </div>
+
+            <div class="stats-grid" id="statsGrid"></div>
+
+            <div class="panel">
+                <h3>Recent Leave Requests</h3>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee Name</th>
+                                <th>Employee ID</th>
+                                <th>Employee Email</th>
+                                <th>Employee Post</th>
+                                <th>Employee Site Location</th>
+                                <th>Leave Type</th>
+                                <th>Dates</th>
+                                <th>Days</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- APPLY LEAVE -->
+        <section id="apply" class="page hidden">
+
+            <div class="panel">
+                <h2>Apply for Leave</h2>
+
+                <form id="leaveForm">
+                    <label>Employee Name *</label>
+                    <input type="text" id="employeeName" required>
+
+                    <label>Employee ID *</label>
+                    <input type="text" id="employeeId" required>
+
+                    <label>Employee Email *</label>
+                    <input type="email" id="employeeEmail" required>
+
+
+                    <label>Employee Post *</label>
+                    <input type="text" id="employeePost" required>
+
+                    <label>Employee Site Location *</label>
+                    <input type="text" id="employeeSite" required>
+
+
+                    <label>Leave Type *</label>
+                    <select id="leaveType" required>
+                        <option value="">Select Leave Type</option>
+                        <option>Paid Leave(PL)</option>
+                        <option>Casual Leave(CL)</option>
+                        <option>Sick Leave(SL)</option>
+                        <option>Earned Leave(EL)</option>
+                        <option>Personal Leave(PL)</option>
+                        <option>Emergency Leave(EL)</option>
+                    </select>
+
+                    <label>Leave Start Date *</label>
+                    <input type="date" id="startDate" required>
+
+                    <label>Leave End Date *</label>
+                    <input type="date" id="endDate" required>
+
+                    <label>Leave Reason *</label>
+                    <textarea id="leaveReason"
+                              rows="4"
+                              placeholder="Enter reason for leave"
+                              required></textarea>
+
+                    <button type="submit">
+                        Submit Leave Request
+                    </button>
+
+                </form>
+            </div>
+
+        </section>
+
+
+        <!-- LEAVE HISTORY -->
+        <section id="history" class="page hidden">
+
+            <div class="panel">
+                <h2>My Leave History</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee Name</th>
+                                <th>Employee ID</th>
+                                <th>Employee Email</th>
+                                <th>Employee Post</th>
+                                <th>Employee Site Location</th>
+                                <th>Leave Type</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Days</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- MANAGER / ADMIN LEAVE REQUESTS -->
+        <section id="team" class="page hidden">
+
+            <div class="panel">
+                <h2>Company Leave Requests</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee Name</th>
+                                <th>Employee ID</th>
+                                <th>Employee Email</th>
+                                <th>Employee Site</th>
+                                <th>Leave Type</th>
+                                <th>Dates</th>
+                                <th>Days</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="requestsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- EMPLOYEE MANAGEMENT -->
+        <section id="employees" class="page hidden">
+
+            <div class="panel">
+                <h2>Employee Management</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Post</th>
+                                <th>Site Location</th> 
+                                <th>Contact</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="employeesTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- MANAGER MANAGEMENT -->
+        <section id="managers" class="page hidden">
+
+            <div class="panel">
+                <h2>Manager Management</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Manager ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Site Location</th>
+                                <th>Contact</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="managersTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- CREATE MANAGER -->
+        <section id="createManager" class="page hidden">
+
+            <div class="panel">
+                <h2>Create Manager Account</h2>
+
+                <form id="managerForm">
+
+                    <label>Manager Name</label>
+                    <input type="text" id="managerName" required>
+
+                    <label>Manager ID</label>
+                    <input type="text" id="managerId" required>
+
+                    <label>Manager Site Location</label>
+                    <input type="text" id="managerSite" required>  
+                     
+                    <label>Manager Contact Number</label>
+                    <input type="text" id="managerContact" required>
+
+                    <label>Email</label>
+                    <input type="email" id="managerEmail" required>
+
+                    <label>Password</label>
+                    <input type="password"
+                           id="managerPassword"
+                           minlength="6"
+                           required>
+
+                    <button type="submit">
+                        Create Manager
+                    </button>
+
+                </form>
+            </div>
+
+        </section>
+
+
+        <!-- REPORTS -->
+        <section id="reports" class="page hidden">
+
+            <div class="panel">
+                <h2>Company Leave Reports</h2>
+
+                <div id="reportContent"></div>
+
+                <button id="downloadReport">
+                    Download CSV Report
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE -->
+        <section id="profile" class="page hidden">
+
+            <div class="panel">
+                <h2>My Profile</h2>
+
+                <div id="profileContent"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
